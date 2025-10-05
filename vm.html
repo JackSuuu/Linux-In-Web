@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Linux VM - GUI Desktop</title>
+    <link rel="stylesheet" href="vm-styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>�️ GUI Linux VM in Browser</h1>
+                <span class="status" id="status">Initializing...</span>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-info" id="aboutBtn">ℹ️ About</button>
+            </div>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="control-group">
+                <button class="btn btn-primary" id="startBtn">▶️ Start VM</button>
+                <button class="btn btn-warning" id="restartBtn">🔄 Restart</button>
+                <button class="btn btn-danger" id="stopBtn">⏹️ Stop</button>
+            </div>
+            
+            <div class="control-group">
+                <button class="btn btn-secondary" id="screenshotBtn">📸 Screenshot</button>
+                <button class="btn btn-secondary" id="fullscreenBtn">⛶ Fullscreen</button>
+                <button class="btn btn-secondary" id="saveStateBtn">💾 Save State</button>
+                <button class="btn btn-secondary" id="loadIsoBtn">📁 Load ISO</button>
+            </div>
+
+            <div class="info-group">
+                <span class="info-item">
+                    <strong>Memory:</strong> <span id="memoryInfo">256 MB</span>
+                </span>
+                <span class="info-item">
+                    <strong>Status:</strong> <span id="vmStatus">Stopped</span>
+                </span>
+                <span class="info-item">
+                    <strong>Image:</strong> <span id="isoInfo">Damn Small Linux (GUI)</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- VM Screen Container -->
+        <div class="vm-container">
+            <div class="vm-screen" id="screen_container" style="position: relative; z-index: 1;">
+                <canvas></canvas>
+                <div></div>
+            </div>
+            
+            <!-- Loading Overlay -->
+            <div class="loading-overlay" id="loadingOverlay" style="z-index: 100;">
+                <div class="loader"></div>
+                <p>Loading GUI Linux VM...</p>
+                <p class="loading-detail" id="loadingDetail">Click the Start VM to boot system</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">0%</p>
+            </div>
+
+            <!-- Welcome Message -->
+            <div class="welcome-message" id="welcomeMessage">
+                <h2>🚀 Welcome to GUI Linux VM</h2>
+                <p>Experience a real graphical desktop environment running entirely in your web browser!</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature-icon">🖱️</span>
+                        <div>
+                            <strong>Full GUI Desktop</strong>
+                            <p>Complete graphical interface with mouse support</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🌐</span>
+                        <div>
+                            <strong>Browser-Based</strong>
+                            <p>No installation required</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">💻</span>
+                        <div>
+                            <strong>Apps Included</strong>
+                            <p>File manager, text editor, games, and more</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-start">
+                    <h3>Quick Start Guide:</h3>
+                    <ol>
+                        <li>Click <strong>"Start VM"</strong> to boot the graphical system</li>
+                        <li>Wait for the desktop to load (30-60 seconds)</li>
+                        <li>Use your <strong>mouse</strong> to interact with the desktop</li>
+                        <li>Click on icons to open applications</li>
+                        <li>Right-click for context menus</li>
+                    </ol>
+                </div>
+
+                <div class="notes">
+                    <h4>📝 Notes:</h4>
+                    <ul>
+                        <li>This uses <strong>Damn Small Linux</strong> - a full GUI desktop environment</li>
+                        <li>Includes: File manager, web browser, text editor, games, media apps</li>
+                        <li>Full mouse and keyboard support</li>
+                        <li>All data is temporary - refresh to reset</li>
+                        <li>You can load other GUI Linux ISOs (Tiny Core, Puppy Linux) via "Load ISO"</li>
+                    </ul>
+                </div>
+
+                <button class="btn btn-large btn-primary" id="startVMBtn">
+                    🚀 Start GUI Linux VM
+                </button>
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <div class="info-panel">
+            <div class="info-section">
+                <h3>🎯 What You Can Do</h3>
+                <div class="command-list">
+                    <code>Click menu button</code> - Open start menu
+                    <code>Right-click desktop</code> - Desktop options
+                    <code>Open file manager</code> - Browse files
+                    <code>Launch Firefox</code> - Web browser
+                    <code>Try games & apps</code> - Built-in applications
+                    <code>Open text editor</code> - Create documents
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>⌨️ Tips</h3>
+                <div class="shortcuts">
+                    <div>Click directly in the screen to interact</div>
+                    <div>Use mouse to navigate menus</div>
+                    <div>Click "Fullscreen" for better experience</div>
+                    <div>Try different applications from the menu</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>About This Project</h2>
+            <p>This is a browser-based GUI Linux virtual machine powered by <strong>v86</strong>.</p>
+            <h3>Technology Stack:</h3>
+            <ul>
+                <li><strong>v86</strong> - x86 virtualization in JavaScript/WebAssembly</li>
+                <li><strong>Damn Small Linux</strong> - Full-featured GUI distribution</li>
+                <li><strong>WebAssembly</strong> - Near-native performance</li>
+            </ul>
+            <h3>How It Works:</h3>
+            <p>v86 emulates x86 hardware completely in your browser, allowing full GUI operating systems to run with mouse and keyboard support!</p>
+            <div class="modal-footer">
+                <a href="https://github.com/copy/v86" target="_blank" class="btn btn-primary">View v86 on GitHub</a>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="isoFileInput" accept=".iso,.img,.bin" hidden>
+
+    <script src="vendor/v86/libv86.js"></script>
+    <script src="vm-script.js"></script>
+</body>
+</html>
